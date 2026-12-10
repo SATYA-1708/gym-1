@@ -1,4 +1,4 @@
-import { useForm } from "react-hook-form";
+import { useForm, type SubmitHandler } from "react-hook-form";
 import { SelectedPage } from "@/Shared/types";
 import { motion } from "framer-motion";
 import ContactUsPageGraphic from "@/Assets/ContactUsPageGraphic.png";
@@ -9,19 +9,21 @@ type Props = {
   setSelectedPage: (value: SelectedPage) => void;
 };
 
+type Inquiry = { name: string; email: string; message: string };
+
 const ContactUs = ({ setSelectedPage }: Props) => {
   const inputStyles = `mb-5 w-full rounded-lg bg-primary-300
   px-5 py-3 placeholder-white`;
 
   const {
     register,
+    handleSubmit,
     reset,
     formState: { errors },
-  } = useForm();
+  } = useForm<Inquiry>();
 
-  const onSubmit = async (e: any) => {
-    e.preventDefault();
-    toast("Thank you for contacting us, we will get back to you shortly", {
+  const onSubmit: SubmitHandler<Inquiry> = () => {
+    toast("Preview complete. Nothing was sent or stored.", {
       icon: "📮",
       style: {
         borderRadius: "10px",
@@ -53,9 +55,7 @@ const ContactUs = ({ setSelectedPage }: Props) => {
             <span className="text-primary-500">JOIN NOW</span> TO GET IN SHAPE
           </HText>
           <p className="my-5">
-            Congue adipiscing risus commodo placerat. Tellus et in feugiat nisl
-            sapien vel rhoncus. Placerat at in enim pellentesque. Nulla
-            adipiscing leo egestas nisi elit risus sit. Nunc cursus sagittis.
+            This is a portfolio demo. Use sample details to try the membership inquiry; nothing is sent or saved.
           </p>
         </motion.div>
 
@@ -72,12 +72,14 @@ const ContactUs = ({ setSelectedPage }: Props) => {
               visible: { opacity: 1, y: 0 },
             }}
           >
-            <form onSubmit={onSubmit}>
+            <form noValidate onSubmit={handleSubmit(onSubmit)}>
               <input
                 required={true}
                 className={inputStyles}
                 type="text"
                 placeholder="NAME"
+                aria-label="Name"
+                aria-invalid={Boolean(errors.name)}
                 {...register("name", {
                   required: true,
                   maxLength: 100,
@@ -94,8 +96,10 @@ const ContactUs = ({ setSelectedPage }: Props) => {
               <input
                 required={true}
                 className={inputStyles}
-                type="text"
+                type="email"
                 placeholder="EMAIL"
+                aria-label="Email"
+                aria-invalid={Boolean(errors.email)}
                 {...register("email", {
                   required: true,
                   pattern: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
@@ -112,6 +116,8 @@ const ContactUs = ({ setSelectedPage }: Props) => {
               <textarea
                 className={inputStyles}
                 placeholder="MESSAGE"
+                aria-label="Message"
+                aria-invalid={Boolean(errors.message)}
                 required={true}
                 rows={4}
                 cols={50}
@@ -133,7 +139,7 @@ const ContactUs = ({ setSelectedPage }: Props) => {
                 type="submit"
                 className="mt-5 rounded-lg bg-secondary-500 px-20 py-3 transition duration-500 hover:text-white"
               >
-                SUBMIT
+                PREVIEW INQUIRY
               </button>
             </form>
           </motion.div>

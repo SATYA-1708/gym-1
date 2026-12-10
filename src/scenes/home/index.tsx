@@ -1,11 +1,6 @@
-import useMediaQuery from "@/hooks/useMediaQuery";
 import { SelectedPage } from "@/Shared/types";
 import ActionButton from "@/Shared/ActionButton";
-import HomePageText from "@/Assets/HomePageText.png";
 import HomePageGraphic from "@/Assets/HomePageGraphic.png";
-import SponsorRedBull from "@/Assets/SponsorRedBull.png";
-import SponsorForbes from "@/Assets/SponsorForbes.png";
-import SponsorFortune from "@/Assets/SponsorFortune.png";
 import AnchorLink from "react-anchor-link-smooth-scroll";
 import { motion } from "framer-motion";
 
@@ -14,7 +9,6 @@ type Props = {
 };
 
 const Home = ({ setSelectedPage }: Props) => {
-  const isAboveMediumScreens = useMediaQuery("(min-width:1060px)");
   return (
     <section id="home" className="gap-16 bg-gray-20 py-10 md:h-full md:pb-0">
       {/* IMAGE AND MAIN HEADER */}
@@ -36,15 +30,11 @@ const Home = ({ setSelectedPage }: Props) => {
               visible: { opacity: 1, x: 0 },
             }}
           >
-            <div className="relative">
-              <div className="before:absolute before:-top-20 before:-left-20 before:z-[-1] md:before:content-evolvetext">
-                <img src={HomePageText} alt="Home Page Text" />
-              </div>
-            </div>
+            <h1 className="font-montserrat text-5xl font-bold tracking-tight text-gray-500 md:text-7xl">
+              Prana<span className="text-primary-500">Fit</span>
+            </h1>
             <p className="mt-8 text-sm">
-              Unrivaled Gym. unparalleled Training Fitness Classes .Studios to
-              get the body in shape that you dreamed of.. Get your dream body
-              now
+              Get stronger with coached lifting, group classes, and room to train at your own pace.
             </p>
           </motion.div>
           {/* ACTIONS  */}
@@ -64,8 +54,8 @@ const Home = ({ setSelectedPage }: Props) => {
             </ActionButton>
             <AnchorLink
               className="text-sm font-bold text-primary-500 underline hover:text-secondary-500"
-              onClick={() => setSelectedPage(SelectedPage.ContactUs)}
-              href={`#${SelectedPage.ContactUs}`}
+              onClick={() => setSelectedPage(SelectedPage.Benefits)}
+              href={`#${SelectedPage.Benefits}`}
             >
               <p>Learn More</p>
             </AnchorLink>
@@ -81,18 +71,6 @@ const Home = ({ setSelectedPage }: Props) => {
         </div>
       </motion.div>
 
-      {/* SPONSERS */}
-      {isAboveMediumScreens && (
-        <div className="h-[150px] w-full bg-primary-100 py-10">
-          <div className="mx-auto w-5/6">
-            <div className="flex w-3/5 items-center justify-between gap-8">
-              <img alt="redbull-sponsor" src={SponsorRedBull} />
-              <img alt="forbes-sponsor" src={SponsorForbes} />
-              <img alt="fortune-sponsor" src={SponsorFortune} />
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 };

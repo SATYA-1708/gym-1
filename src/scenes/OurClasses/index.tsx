@@ -12,34 +12,32 @@ import Class from "./Class";
 const classes: Array<ClassType> = [
   {
     name: "Weight Training Classes",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    description: "Build confidence with foundational barbell and dumbbell movements.",
     image: image1,
   },
   {
     name: "Yoga Classes",
+    description: "Practice balance, mobility, and breath at a comfortable pace.",
     image: image2,
   },
   {
     name: "Ab Core Classes",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    description: "Develop trunk strength with controlled, low-impact exercises.",
     image: image3,
   },
   {
     name: "Adventure Classes",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    description: "Mix bodyweight drills and circuits for full-body conditioning.",
     image: image4,
   },
   {
     name: "Fitness Classes",
+    description: "Improve your endurance with adaptable group sessions.",
     image: image5,
   },
   {
     name: "Training Classes",
-    description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    description: "Work on technique and progress at a pace that suits you.",
     image: image6,
   },
 ];
@@ -68,15 +66,12 @@ const OurClasses = ({ setSelectedPage }: Props) => {
           <div className="md:w-3/5">
             <HText>OUR CLASSES</HText>
             <p className="py-5">
-              Fringilla a sed at suspendisse ut enim volutpat. Rhoncus vel est
-              tellus quam porttitor. Mauris velit euismod elementum arcu neque
-              facilisi. Amet semper tortor facilisis metus nibh. Rhoncus sit
-              enim mattis odio in risus nunc.
+              Explore six ways to train, from lifting fundamentals to yoga and group conditioning.
             </p>
           </div>
         </motion.div>
-        <div className="mt-10 h-[353px] w-full overflow-x-auto overflow-y-hidden">
-          <ul className="w-[2800px] whitespace-nowrap">
+        <div className="mt-10 w-full overflow-x-auto">
+          <ul className="flex w-max gap-5 px-6 pb-4">
             {classes.map((item: ClassType, index) => (
               <Class
                 key={`${item.name}-${index}`}

@@ -4,21 +4,14 @@ type Props = {
   image: string;
 };
 
-const Class = ({ name, description, image }: Props) => {
-  const overlayStyles = `p-5 absolute z-30 flex
-  h-[380px] w-[450px] flex-col items-center justify-center
-  whitespace-normal bg-primary-500 text-center text-white
-  opacity-0 transition duration-500 hover:opacity-90`;
-
-  return (
-    <li className="relative mx-5 inline-block h-[380px] w-[450px]">
-      <div className={overlayStyles}>
-        <p className="text-2xl">{name}</p>
-        <p className="mt-5">{description}</p>
-      </div>
-      <img alt={`${image}`} src={image} />
-    </li>
-  );
-};
+const Class = ({ name, description, image }: Props) => (
+  <li className="w-[min(82vw,420px)] flex-none overflow-hidden rounded-lg bg-white">
+    <img className="aspect-video w-full object-cover" alt="" src={image} />
+    <div className="p-5">
+      <h3 className="text-lg font-bold">{name}</h3>
+      <p className="mt-2 text-sm">{description}</p>
+    </div>
+  </li>
+);
 
 export default Class;
